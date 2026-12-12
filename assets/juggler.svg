@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Juggler — three balls above a sweeping J</title>
+  <rect x="4" y="4" width="248" height="248" rx="60" fill="#121b35"/>
+  <path d="M56 157C68 218 157 226 175 153L182 122"
+        fill="none" stroke="#f8f6ec" stroke-width="33" stroke-linecap="round"/>
+  <path d="M92 75Q100 66 108 62M165 52Q175 54 182 59"
+        fill="none" stroke="#657396" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="69" cy="99" r="20" fill="#ff795d"/>
+  <circle cx="136" cy="52" r="20" fill="#ffcb52"/>
+  <circle cx="203" cy="81" r="20" fill="#48dfbe"/>
+</svg>

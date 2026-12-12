@@ -1,0 +1,8 @@
+/target
+/result
+/result-*
+/.direnv
+.env
+*.sqlite*
+
+__pycache__/
