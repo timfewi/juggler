@@ -1,7 +1,11 @@
 /target
 /result
 /result-*
+/.devenv
 /.direnv
+/.tabula/state.json
+/.tabula/index.html
+/secrets.enc.yaml
 .env
 *.sqlite*
 

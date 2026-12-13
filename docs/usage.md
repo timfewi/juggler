@@ -84,11 +84,11 @@ command = "juggler"
 args = ["--root", "/absolute/project/path", "--session", "review", "serve", "--read-only"]
 ```
 
-| Mode | Tools exposed |
-| --- | --- |
-| `serve --read-only` | `snapshot`, `delta`, `wait`, `explain`, `recall` |
-| `serve` | Also `focus`, `record`, `pin`, `archive`, `restore` |
-| `serve --allow Cargo.lock` | Also `watch` for the exact permitted file |
+| Mode                       | Tools exposed                                       |
+| -------------------------- | --------------------------------------------------- |
+| `serve --read-only`        | `snapshot`, `delta`, `wait`, `explain`, `recall`    |
+| `serve`                    | Also `focus`, `record`, `pin`, `archive`, `restore` |
+| `serve --allow Cargo.lock` | Also `watch` for the exact permitted file           |
 
 Repeat `--allow` for more paths. The flag only controls new registrations.
 Reads refresh existing watches. Recursive registration, process execution,

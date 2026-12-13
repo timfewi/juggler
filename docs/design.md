@@ -38,13 +38,13 @@ lock contention can extend the observed timeout. Use small inputs.
 
 Within each priority class the most recent revision comes first.
 
-| Priority | Contents |
-| ---: | --- |
-| 0 | Pins |
-| 1 | Stale or failed results, interruptions and watch warnings |
-| 2 | Running and successful jobs |
-| 3 | Active notes |
-| 4 | Healthy watches |
+| Priority | Contents                                                  |
+| -------: | --------------------------------------------------------- |
+|        0 | Pins                                                      |
+|        1 | Stale or failed results, interruptions and watch warnings |
+|        2 | Running and successful jobs                               |
+|        3 | Active notes                                              |
+|        4 | Healthy watches                                           |
 
 Archived items stay out of snapshots. Priorities 0 and 1 are mandatory.
 Other entries are included if the full item fits. The budget counts the

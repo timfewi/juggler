@@ -8,7 +8,7 @@ export XDG_STATE_HOME="$tmp/state"
 mkdir "$tmp/project"
 cd "$tmp/project"
 mkdir src
-echo 'version=21' > src/release.conf
+echo 'version=21' >src/release.conf
 
 "$binary" focus release >/dev/null
 "$binary" tree source src >/dev/null
@@ -17,7 +17,7 @@ before=$("$binary" brief)
 echo "$before"
 [[ $before == *'"status":"passed"'* ]]
 
-echo 'version=22' > src/release.conf
+echo 'version=22' >src/release.conf
 after=$("$binary" brief)
 echo "$after"
 [[ $after == *'"status":"stale"'* && $after == *'"invalidated_by":"source"'* ]]

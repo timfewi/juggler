@@ -1,20 +1,54 @@
+set shell := ["bash", ".just-shell"]
+set positional-arguments
+
+# Show available recipes.
 default:
     @just --list
 
-# Format, lint, exercise the CLI and MCP, and check the recorded benchmark
-check:
-    cargo fmt --all --check
-    cargo clippy --locked --all-targets -- -D warnings
-    cargo test --locked
-    cargo build --locked
-    bash examples/handoff.sh target/debug/juggler
-    python3 benchmarks/report.py benchmarks/results/astra.jsonl
+# Open the local project guide in a browser.
+tabula-view:
+    @tabula view . --open
 
-# Build an optimized executable
-build:
-    cargo build --release --locked
+# Install the pre-commit hook in a fresh clone.
+hooks:
+    @python3 .husky-setup.py
 
-# Verify the Nix package
+# Format supported files with the pinned tools.
+fmt:
+    @python3 .project-format.py write rust
+
+# Check formatting without changing files.
+fmt-check:
+    @python3 .project-format.py check rust
+
+# Run formatters, linters, tests, the handoff demo and the recorded benchmark report.
+check *args:
+    @project-check fast "$@"
+
+alias lint := check
+
+# Include flake evaluation and the Nix package build.
+verify *args:
+    @project-check full "$@"
+
+# Run the CLI from this checkout.
+start *args:
+    @cargo run --locked -- "$@"
+
+# Run the CLI and MCP integration tests.
+test *args:
+    @cargo test --locked "$@"
+
+# Show a passing check becoming stale in an isolated project.
+demo:
+    @cargo build --locked
+    @bash examples/handoff.sh "${CARGO_TARGET_DIR:-target}/debug/juggler"
+
+# Build an optimized executable.
+build *args:
+    @cargo build --release --locked "$@"
+
+# Verify the Nix package.
 package:
-    nix flake check
-    nix build --no-link --print-out-paths
+    nix flake check --no-write-lock-file --all-systems --option warn-dirty false
+    nix build --no-write-lock-file --no-link --print-out-paths --option warn-dirty false

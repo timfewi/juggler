@@ -15,6 +15,20 @@ Juggler runs checks, remembers their inputs and builds a short handoff for
 Codex or another MCP client. It can wait through noisy build logs and return
 the final job status in one tool call. All tracking runs locally, on demand.
 
+## Try it from this checkout
+
+```sh
+devenv shell -- just demo
+devenv shell -- just start --help
+```
+
+The demo runs a check in a temporary project, changes an input and prints
+both briefs. Look for `passed` followed by `stale`. It needs no agent or API key.
+
+Enter `devenv shell` or `nix develop` for development. Run `just hooks` once
+per clone, `just check` for the local checks and `just verify` to include the
+Nix build. See [Contributing](CONTRIBUTING.md) for individual commands.
+
 ## Install
 
 On Linux with a recent stable Rust toolchain and a C compiler, run
@@ -47,7 +61,13 @@ juggler brief
 The second brief contains this item.
 
 ```json
-{"exit":0,"invalidated_by":"source","name":"preflight","on":["source"],"status":"stale"}
+{
+  "exit": 0,
+  "invalidated_by": "source",
+  "name": "preflight",
+  "on": ["source"],
+  "status": "stale"
+}
 ```
 
 Run the check again to replace that result. A file reverting to its old
@@ -60,13 +80,15 @@ From a Rust checkout, name the inputs once and wrap the usual test command.
 
 ```sh
 juggler tree implementation src
+juggler tree integration tests
 juggler watch manifest Cargo.toml
 juggler watch lock Cargo.lock
-juggler run tests --on implementation --on manifest --on lock -- cargo test --locked
+juggler run tests --on implementation --on integration --on manifest --on lock -- cargo test --locked
 juggler codex "Which checks are still current?" -- --sandbox read-only
 ```
 
-Add watches for any other dependencies, such as a separate tests directory.
+Choose watches that cover your project's inputs. Omit the `integration` watch
+and its `--on` flag if there is no `tests` directory.
 The brief travels with the task. For a CLI installed as `co`, use
 `--agent co`. Add `--live` for a read-only MCP connection during this call.
 
@@ -86,13 +108,13 @@ In a [paired synthetic benchmark](benchmarks/README.md), GPT-6.3-Astra made
 the same six correct release decisions in each condition. Supplying the
 brief eliminated six agent tool calls across those tasks.
 
-| Six runs per condition | Plain prompt | With brief |
-| --- | ---: | ---: |
-| Correct decisions | 6/6 | 6/6 |
-| Agent tool calls | 6 | 0 |
-| Input tokens including cache hits | 159,955 | 78,684 |
-| Input tokens excluding cache hits | 35,539 | 21,852 |
-| Setup and checks, total | 99 ms | 335 ms |
+| Six runs per condition            | Plain prompt | With brief |
+| --------------------------------- | -----------: | ---------: |
+| Correct decisions                 |          6/6 |        6/6 |
+| Agent tool calls                  |            6 |          0 |
+| Input tokens including cache hits |      159,955 |     78,684 |
+| Input tokens excluding cache hits |       35,539 |     21,852 |
+| Setup and checks, total           |        99 ms |     335 ms |
 
 These were small handoffs with known inputs. Cache state, task complexity
 and the cost of registering dependencies can change the outcome.
@@ -108,4 +130,4 @@ and the cost of registering dependencies can change the outcome.
 - A local result is evidence for an agent. Keep your release checks in place.
 
 [Usage](docs/usage.md) · [Design](docs/design.md) · [Security](SECURITY.md) ·
-[Contributing](CONTRIBUTING.md) · [Apache License 2.0](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Apache License 2.0](LICENSE) · Copyright 2026 timfewi

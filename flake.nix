@@ -1,9 +1,13 @@
 {
   description = "Juggler • Local working memory for coding agents";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/d5cc6833999746cffdfe0598f7bc801a57b887a9";
+  inputs.project-check = {
+    url = "github:timfewi/project-check/9992afd808623383af274568243cdf885a45d52e";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
-    { nixpkgs, ... }:
+    inputs@{ nixpkgs, ... }:
     let
       eachSystem = nixpkgs.lib.genAttrs [
         "x86_64-linux"
@@ -41,6 +45,7 @@
           };
         }
       );
+      formatter = eachSystem (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
       devShells = eachSystem (
         system:
         let
@@ -48,15 +53,7 @@
         in
         {
           default = pkgs.mkShell {
-            packages = with pkgs; [
-              cargo
-              rustc
-              clippy
-              rustfmt
-              nixfmt
-              just
-              python3
-            ];
+            inherit (import ./devenv.nix { inherit inputs pkgs; }) packages;
           };
         }
       );

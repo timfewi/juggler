@@ -23,15 +23,15 @@ running Codex CLI 0.177.1 with `--model gpt-6.3-astra`, medium reasoning,
 read-only sandbox and ephemeral sessions. The model identifier is the
 requested CLI setting. These counters do not attest the backend model.
 
-| Total over six runs each | Plain prompt | With brief |
-| --- | ---: | ---: |
-| Correct classifications and release decision | 6/6 | 6/6 |
-| Completed agent shell or MCP calls | 6 | 0 |
-| Reported input tokens | 159,955 | 78,684 |
-| Input minus cached input | 35,539 | 21,852 |
-| Output tokens | 595 | 160 |
-| Local setup including checks | 99.1 ms | 335.1 ms |
-| CLI wall time including startup | 69.20 s | 44.42 s |
+| Total over six runs each                     | Plain prompt | With brief |
+| -------------------------------------------- | -----------: | ---------: |
+| Correct classifications and release decision |          6/6 |        6/6 |
+| Completed agent shell or MCP calls           |            6 |          0 |
+| Reported input tokens                        |      159,955 |     78,684 |
+| Input minus cached input                     |       35,539 |     21,852 |
+| Output tokens                                |          595 |        160 |
+| Local setup including checks                 |      99.1 ms |   335.1 ms |
+| CLI wall time including startup              |      69.20 s |    44.42 s |
 
 The baseline already batched the inspection into a single call per task.
 The brief removed that call. Input including cache hits fell by about 51%,

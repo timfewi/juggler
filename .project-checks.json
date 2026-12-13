@@ -1,0 +1,85 @@
+{
+  "version": 3,
+  "warnings": "fail",
+  "environment": { "kind": "nix-devshell" },
+  "checks": [
+    {
+      "name": "format",
+      "argv": ["just", "fmt-check"],
+      "requires": [
+        "just",
+        "python3",
+        "rg",
+        "nixfmt",
+        "shfmt",
+        "biome",
+        "cargo",
+        "rustfmt"
+      ],
+      "timeout_seconds": 120,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "statix",
+      "argv": ["statix", "check", "."],
+      "requires": ["statix"],
+      "timeout_seconds": 120,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "deadnix",
+      "argv": ["deadnix", "--fail", "."],
+      "requires": ["deadnix"],
+      "timeout_seconds": 120,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "cargo-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "requires": ["cargo", "cargo-clippy"],
+      "timeout_seconds": 900,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "cargo-test",
+      "argv": ["just", "test", "--all-targets"],
+      "requires": ["just", "cargo"],
+      "timeout_seconds": 900,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "handoff",
+      "argv": ["just", "demo"],
+      "requires": ["just", "cargo", "bash", "grep"],
+      "timeout_seconds": 900,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "benchmark-report",
+      "argv": [
+        "python3",
+        "benchmarks/report.py",
+        "benchmarks/results/astra.jsonl"
+      ],
+      "requires": ["python3"],
+      "timeout_seconds": 120,
+      "profiles": ["fast", "full"]
+    },
+    {
+      "name": "package",
+      "argv": ["just", "package"],
+      "requires": ["just", "nix"],
+      "timeout_seconds": 900,
+      "profiles": ["full"]
+    }
+  ],
+  "watch_ignore": [".devenv", ".direnv", "result", "result-*", "target"]
+}
